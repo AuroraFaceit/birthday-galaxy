@@ -58,6 +58,7 @@ const status = document.getElementById("status");
 const introScreen = document.getElementById("intro-screen");
 const cakeScreen = document.getElementById("cake-screen");
 const cakeEntry = document.getElementById("enter-cake");
+const cakeStageEntry = document.getElementById("cake-stage-entry");
 const identityScreen = document.getElementById('identity-screen');
 let recipient = null;
 let cake = null;
@@ -188,6 +189,7 @@ function replay() {
   cake?.pause();
   cakeScreen.hidden = true;
   cakeEntry.hidden = true;
+  cakeStageEntry.disabled = false;
   cancelAnimationFrame(frame);
   clearTimeout(heartbeatTimer);
   cardInteraction?.reset();cardInteraction?.setReady(false);
@@ -239,6 +241,7 @@ function exit() {
   cakeScreen.hidden = true;
   cakeEntry.disabled = false;
   cakeEntry.hidden = true;
+  cakeStageEntry.disabled = false;
   cancelAnimationFrame(frame);
   clearTimeout(heartbeatTimer);
   cards.classList.remove("beating");
@@ -255,9 +258,10 @@ function exit() {
 }
 
 async function enterCake() {
-  if (!recipient || cakeEntry.disabled || cakeEntry.hidden || !active) return;
+  if (!recipient || !active || !cakeScreen.hidden) return;
   const navigation = ++cakeNavigation;
   cakeEntry.disabled = true;
+  cakeStageEntry.disabled = true;
   experience.hidden = true;
   document.querySelector(".page-header").hidden = true;
   controls.hidden = true;
@@ -292,7 +296,10 @@ async function enterCake() {
       console.error("Cake initialization failed:", error);
     }
   } finally {
-    if (navigation === cakeNavigation) cakeEntry.disabled = false;
+    if (navigation === cakeNavigation) {
+      cakeEntry.disabled = false;
+      cakeStageEntry.disabled = false;
+    }
   }
 }
 
@@ -301,6 +308,7 @@ function backToHeart() {
   cake?.pause();
   cakeScreen.hidden = true;
   cakeEntry.disabled = false;
+  cakeStageEntry.disabled = false;
   experience.hidden = false;
   document.querySelector(".page-header").hidden = false;
   controls.hidden = false;
@@ -347,6 +355,7 @@ document.getElementById("replay").addEventListener("click", replay);
 document.getElementById("restart").addEventListener("click", replay);
 document.getElementById("exit").addEventListener("click", exit);
 cakeEntry.addEventListener("click", enterCake);
+cakeStageEntry.addEventListener("click", enterCake);
 document.getElementById("back-heart").addEventListener("click", backToHeart);
 document.getElementById("cake-exit").addEventListener("click", exit);
 document.getElementById("music").addEventListener("click", () => setMusic(!musicWanted));
