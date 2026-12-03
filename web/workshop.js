@@ -198,6 +198,7 @@ export async function createWorkshop(container) {
   listen($("studio-cream-color"),"input",e=>change({cream:e.target.value}));listen($("studio-sprinkles"),"change",e=>change({sprinkles:e.target.checked}));
   listen($("studio-age"),"change",e=>change({age:e.target.value}));listen($("studio-message"),"input",e=>change({message:e.target.value}));
   listen($("studio-edit"),"click",()=>setEditing(!editing));
+  listen($("studio-open"),"click",()=>setEditing(true));
   ['studio-done','studio-confirm'].forEach(id=>listen($(id),'click',confirmCake));
   ['studio-explode','galaxy-explode'].forEach(id=>listen($(id),'click',toggleOpen));
   ["studio-random","galaxy-random"].forEach(id=>listen($(id),"click",randomize));
