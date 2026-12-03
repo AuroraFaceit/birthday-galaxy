@@ -72,7 +72,7 @@ let active = false;
 let heartbeatTimer = 0;
 let cardInteraction=null;
 
-const BACKGROUND_MUSIC = { src: "", title: "" };
+const BACKGROUND_MUSIC = { src: "audio/birthday-theme.mp3", title: "所念皆星河 · CMJ" };
 let backgroundAudio = null;
 let musicEnabled = false;
 let musicWanted = false;
@@ -276,7 +276,19 @@ async function enterCake() {
     cake.resume();
   } catch (error) {
     if (navigation === cakeNavigation) {
-      document.getElementById("workshop-status").textContent = "蛋糕暂时未能加载，请返回爱心后重试（请使用本地网页地址）";
+      const canvas = document.getElementById("workshop-canvas");
+      if (canvas && !canvas.querySelector("canvas, img")) {
+        const fallback = document.createElement("img");
+        fallback.className = "cake-fallback";
+        fallback.src = "cake-fallback.jpg";
+        fallback.alt = "星河生日蛋糕";
+        canvas.append(fallback);
+      }
+      ["studio-edit", "studio-open"].forEach((id) => {
+        const button = document.getElementById(id);
+        if (button) { button.disabled = true; button.title = "当前环境不支持 3D 编辑"; }
+      });
+      document.getElementById("workshop-status").textContent = "当前环境不支持 3D 星河，已为你显示静态蛋糕 ♡";
       console.error("Cake initialization failed:", error);
     }
   } finally {

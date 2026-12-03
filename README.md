@@ -63,13 +63,13 @@ npm start -- --port 8766
 
 ## 背景音乐
 
-开源版默认静音，未附带商业歌曲。你可以将有使用授权的音频放入 `web/audio/`，并修改 `web/app.js` 中的配置：
+本副本已按原站配置加入背景音乐 `web/audio/birthday-theme.mp3`（《所念皆星河 · CMJ》），点击开场蛋糕后播放。
+
+歌曲版权归原权利人所有，项目 MIT 许可证不包含歌曲授权；如需公开传播，请自行确认授权，或把 `web/audio/birthday-theme.mp3` 换成你有权使用的音频。配置位于 `web/app.js`：
 
 ```js
-const BACKGROUND_MUSIC = { src: "audio/my-birthday.mp3", title: "我的生日音乐" };
+const BACKGROUND_MUSIC = { src: "audio/birthday-theme.mp3", title: "所念皆星河 · CMJ" };
 ```
-
-音频会在点击开场蛋糕后播放。音频文件默认不会提交到 Git，部署时需要自行准备；项目 MIT 许可证不包含歌曲授权。
 
 ## 部署
 

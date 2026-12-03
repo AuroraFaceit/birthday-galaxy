@@ -1,6 +1,6 @@
 .galaxy-screen{position:fixed;inset:0;z-index:6;overflow:hidden;color:#ede6ff;background:radial-gradient(ellipse at 50% 52%,#15112c 0%,#090b1b 48%,#03050e 100%);font:12px/1.5 "Microsoft YaHei",sans-serif}
 .galaxy-screen button,.galaxy-screen input{font:inherit}.galaxy-screen button:focus-visible,.galaxy-screen input:focus-visible{outline:2px solid #cfadff;outline-offset:4px}
-.galaxy-canvas{position:absolute;inset:0;touch-action:none;cursor:grab}.galaxy-canvas:active{cursor:grabbing}.galaxy-canvas canvas{display:block;width:100%;height:100%}
+.galaxy-canvas{position:absolute;inset:0;touch-action:none;cursor:grab}.galaxy-canvas:active{cursor:grabbing}.galaxy-canvas canvas{display:block;width:100%;height:100%}.galaxy-canvas .cake-fallback{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .galaxy-header{position:absolute;top:max(24px,env(safe-area-inset-top));left:30px;right:30px;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none;z-index:2}.galaxy-header button{pointer-events:auto}.galaxy-header>div{display:flex;gap:8px}
 .galaxy-wordmark{font:8px/1.6 Georgia,serif;letter-spacing:3px;color:#ad9bcc;opacity:.65}
 .galaxy-button,.galaxy-edit,.galaxy-primary{border:1px solid #c0a7ed35;border-radius:100px;padding:10px 16px;color:#e4d5f4;background:#69508d22;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);white-space:nowrap;transition:background .18s,box-shadow .18s}
